@@ -39,6 +39,14 @@ export const updateEquipe = (id, equipe) => write(`/api/equipes/${id}`, 'PUT', e
 export const deleteEquipe = id => write(`/api/equipes/${id}`, 'DELETE');
 export const ajouterMembre = (id, utilisateurId) => write(`/api/equipes/${id}/membres/${utilisateurId}`, 'PUT');
 export const retirerMembre = (id, utilisateurId) => write(`/api/equipes/${id}/membres/${utilisateurId}`, 'DELETE');
+// Projets et tâches
+export const getProjets = () => request('/api/projets');
+export const getProjet = id => request(`/api/projets/${id}`);
+export const getTachesProjet = id => request(`/api/projets/${id}/taches`);
+export const createProjet = projet => write('/api/projets', 'POST', projet);
+export const updateProjet = (id, projet) => write(`/api/projets/${id}`, 'PUT', projet);
+export const deleteProjet = id => write(`/api/projets/${id}`, 'DELETE');
+export const ajouterTache = (projetId, tache) => write(`/api/projets/${projetId}/taches`, 'POST', tache);
 export async function logout() {
   const csrf = await getCsrf();
   // Spring Security redirige normalement après POST /logout : suivre cette redirection.

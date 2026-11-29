@@ -1,7 +1,8 @@
-// Contenu des pages. Projets/tâches : démonstration locale.
+// Contenu des pages. Tâches : démonstration locale (API de Yosr à connecter).
 import { $, escapeHtml as esc, title, alertMessage, showDialog, input } from './ui.js';
 import { getUsers, createUser, updateUser, deleteUser, updateProfile } from './api.js';
 import { renderTeams } from './teams.js';
+import { renderProjects } from './projects.js';
 const demo = {
   projects: [{ id: 1, nom: 'Application FiniTask', description: 'Plateforme de gestion collaborative', progression: 75 }],
   teams: [{ id: 1, nom: 'Équipe développement', description: 'Développement du projet', membres: 'Équipe FiniTask' }],
@@ -97,7 +98,8 @@ export async function renderPage(page, user) {
     case 'profil': profile(user); break;
     case 'users': await users(user); break;
     case 'teams': await renderTeams(user); break;
-    case 'projects': case 'tasks': renderDemo(page); break;
+    case 'projects': await renderProjects(user); break;
+    case 'tasks': renderDemo(page); break;
     default: location.replace('index.html');
   }
 }

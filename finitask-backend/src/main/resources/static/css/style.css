@@ -76,3 +76,8 @@ progress { width:100%; accent-color:var(--violet); margin-bottom:13px; }
 .checkbox-item input { width:auto; min-height:0; margin:0; accent-color:var(--violet); }
 .checkbox-list p { margin:0; }
 @media(max-width:650px) { .detail-grid,.checkbox-list { grid-template-columns:1fr; } }
+
+/* Projets */
+.progress-cell { white-space:nowrap; }
+.progress-cell progress { width:110px; margin:0; display:inline-block; vertical-align:middle; }
+.detail-grid progress { max-width:320px; }
