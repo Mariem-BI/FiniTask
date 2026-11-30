@@ -25,8 +25,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(Map.of(
-                    "message",
+                .body(Map.of("message",
                     message != null ? message : "Requête invalide"
                 ));
     }
