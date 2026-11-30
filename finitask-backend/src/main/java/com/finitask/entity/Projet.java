@@ -1,6 +1,8 @@
 package com.finitask.entity;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.finitask.enums.StatutProjet;
 
@@ -33,6 +35,10 @@ public class Projet {
     @ManyToOne
     @JoinColumn(name = "equipe_id")
     private Equipe equipe;
+
+    // Les tâches sont supprimées avec leur projet
+    @OneToMany(mappedBy = "projet", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Tache> taches = new ArrayList<>();
 
     public Projet() {
     }
@@ -98,5 +104,13 @@ public class Projet {
 
     public void setEquipe(Equipe equipe) {
         this.equipe = equipe;
+    }
+
+    public List<Tache> getTaches() {
+        return taches;
+    }
+
+    public void setTaches(List<Tache> taches) {
+        this.taches = taches;
     }
 }

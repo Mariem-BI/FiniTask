@@ -6,7 +6,6 @@ import com.finitask.dto.EquipeResponse;
 import com.finitask.dto.ProjetResponse;
 import com.finitask.dto.UtilisateurResponse;
 import com.finitask.entity.Equipe;
-import com.finitask.entity.Projet;
 import com.finitask.entity.Role;
 import com.finitask.entity.Utilisateur;
 import com.finitask.repository.EquipeRepository;
@@ -94,7 +93,7 @@ public class EquipeController {
 
         return projetRepository.findByEquipeId(id)
                 .stream()
-                .map(this::convertirEnProjetResponse)
+                .map(ProjetResponse::de)
                 .toList();
     }
 
@@ -360,18 +359,6 @@ public class EquipeController {
                 responsable == null ? null : responsable.getId(),
                 nomResponsable,
                 membres
-        );
-    }
-
-    // Convertir un projet en réponse JSON
-    private ProjetResponse convertirEnProjetResponse(Projet projet) {
-
-        return new ProjetResponse(
-                projet.getId(),
-                projet.getNom(),
-                projet.getDescription(),
-                projet.getStatut(),
-                projet.getDateLimite()
         );
     }
 
