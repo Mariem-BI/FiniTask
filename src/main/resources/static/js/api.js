@@ -140,3 +140,56 @@ export function updateUser(id, data) {
 export function deleteUser(id) {
   return request(`/api/users/${id}`, 'DELETE');
 }
+
+// ========== MODULE ÉQUIPES (MARIEM) ==========
+
+export const getEquipes = () =>
+  request('/api/equipes');
+
+export const getEquipe = id =>
+  request(`/api/equipes/${id}`);
+
+export const getProjetsEquipe = id =>
+  request(`/api/equipes/${id}/projets`);
+
+export const getEmployes = () =>
+  request('/api/equipes/employes');
+
+export const createEquipe = equipe =>
+  request('/api/equipes', 'POST', equipe);
+
+export const updateEquipe = (id, equipe) =>
+  request(`/api/equipes/${id}`, 'PUT', equipe);
+
+export const deleteEquipe = id =>
+  request(`/api/equipes/${id}`, 'DELETE');
+
+export const ajouterMembre = (id, utilisateurId) =>
+  request(`/api/equipes/${id}/membres/${utilisateurId}`, 'PUT');
+
+export const retirerMembre = (id, utilisateurId) =>
+  request(`/api/equipes/${id}/membres/${utilisateurId}`, 'DELETE');
+
+
+// ========== MODULE PROJETS (MARIEM) ==========
+
+export const getProjets = () =>
+  request('/api/projets');
+
+export const getProjet = id =>
+  request(`/api/projets/${id}`);
+
+export const getTachesProjet = id =>
+  request(`/api/projets/${id}/taches`);
+
+export const createProjet = projet =>
+  request('/api/projets', 'POST', projet);
+
+export const updateProjet = (id, projet) =>
+  request(`/api/projets/${id}`, 'PUT', projet);
+
+export const deleteProjet = id =>
+  request(`/api/projets/${id}`, 'DELETE');
+
+export const ajouterTache = (projetId, tache) =>
+  request(`/api/projets/${projetId}/taches`, 'POST', tache);
