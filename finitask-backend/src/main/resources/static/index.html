@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord — FiniTask</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/main.js"></script>
+</head><body data-page="dashboard">
+<div id="app"><p class="loading">Chargement de FiniTask…</p></div>
+</body></html>
+<!-- ========== HTML DU TABLEAU DE BORD (ancien contenu de dashboard.js) ========== -->
+<template id="page-dashboard">
+
+  <div class="page-heading">
+    <div>
+      <h1 id="titre"></h1>
+      <p>Vue d’ensemble de votre travail</p>
+    </div>
+  </div>
+
+  <!-- Les 4 chiffres -->
+  <div class="stats">
+    <div class="card">Projets : <strong id="d-projets"></strong></div>
+    <div class="card">Tâches : <strong id="d-taches"></strong></div>
+    <div class="card">En retard : <strong id="d-retard"></strong></div>
+    <div class="card">Avancement : <strong id="d-avancement"></strong>%</div>
+  </div>
+
+  <!-- Tâches par statut -->
+  <section class="card">
+    <h2>Tâches par statut</h2>
+    <div id="d-statuts"></div>
+  </section>
+
+  <!-- Progression des projets -->
+  <section class="card">
+    <h2>Progression des projets</h2>
+    <div id="d-progression"></div>
+  </section>
+
+</template>
