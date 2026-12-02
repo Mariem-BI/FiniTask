@@ -1,7 +1,7 @@
 
 package com.finitask.dto;
 
-import com.finitask.entity.Role;
+import com.finitask.enums.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

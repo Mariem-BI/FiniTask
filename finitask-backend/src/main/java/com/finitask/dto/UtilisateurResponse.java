@@ -1,7 +1,7 @@
 
 package com.finitask.dto;
 
-import com.finitask.entity.Role;
+import com.finitask.enums.Role;
 
 public record UtilisateurResponse(
     Long id,

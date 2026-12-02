@@ -13,7 +13,7 @@ import com.finitask.dto.RegisterRequest;
 import com.finitask.dto.UtilisateurCreateRequest;
 import com.finitask.dto.UtilisateurResponse;
 import com.finitask.dto.UtilisateurUpdateRequest;
-import com.finitask.entity.Role;
+import com.finitask.enums.Role;
 import com.finitask.entity.Utilisateur;
 import com.finitask.repository.UtilisateurRepository;
 
