@@ -29,6 +29,8 @@ export const updateProfile = user => write('/api/auth/me', 'PUT', user);
 export const createUser = user => write('/api/users', 'POST', user);
 export const updateUser = (id, user) => write(`/api/users/${id}`, 'PUT', user);
 export const deleteUser = id => write(`/api/users/${id}`, 'DELETE');
+export const changePassword = data =>
+    write('/api/auth/change-password', 'PUT', data);
 // Équipes
 export const getEquipes = () => request('/api/equipes');
 export const getEquipe = id => request(`/api/equipes/${id}`);
