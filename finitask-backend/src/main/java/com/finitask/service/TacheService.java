@@ -30,7 +30,6 @@ public class TacheService {
         this.utilisateurRepository = utilisateurRepository;
     }
 
-    // ---------- Utilitaires ----------
 
     // Retrouve l'utilisateur connecté grâce à son e-mail
     private Utilisateur current(String email) {

@@ -6,35 +6,73 @@
 <script type="module" src="/js/main.js"></script>
 </head><body data-page="dashboard">
 <div id="app"><p class="loading">Chargement de FiniTask…</p></div>
-</body></html>
-<!-- ========== HTML DU TABLEAU DE BORD (ancien contenu de dashboard.js) ========== -->
+
+<!-- ========== HTML DU TABLEAU DE BORD ADMINISTRATEUR ========== -->
 <template id="page-dashboard">
 
   <div class="page-heading">
     <div>
       <h1 id="titre"></h1>
-      <p>Vue d’ensemble de votre travail</p>
+      <p>Supervision de l’organisation</p>
+    </div>
+    <div class="heading-actions">
+      <a class="btn btn-light" href="users.html">Gérer les utilisateurs</a>
+      <a class="btn btn-primary" href="teams.html">Gérer les équipes</a>
     </div>
   </div>
 
-  <!-- Les 4 chiffres -->
+  <!-- Chiffres clés -->
   <div class="stats">
-    <div class="card">Projets : <strong id="d-projets"></strong></div>
-    <div class="card">Tâches : <strong id="d-taches"></strong></div>
-    <div class="card">En retard : <strong id="d-retard"></strong></div>
-    <div class="card">Avancement : <strong id="d-avancement"></strong>%</div>
+    <div class="card stat">
+      <span>Utilisateurs</span>
+      <strong id="a-users"></strong>
+      <small class="muted" id="a-users-sub"></small>
+    </div>
+    <div class="card stat">
+      <span>Équipes</span>
+      <strong id="a-equipes"></strong>
+      <small class="muted">actives dans l’organisation</small>
+    </div>
+    <div class="card stat">
+      <span>Projets actifs</span>
+      <strong id="a-actifs"></strong>
+      <small class="muted" id="a-actifs-sub"></small>
+    </div>
+    <div class="card stat">
+      <span>Projets en retard</span>
+      <strong id="a-retard"></strong>
+      <small class="muted" id="a-retard-sub"></small>
+    </div>
   </div>
 
-  <!-- Tâches par statut -->
+  <!-- Répartitions -->
+  <div class="detail-grid">
+    <section class="card">
+      <h2>Projets par statut</h2>
+      <div id="a-statuts"></div>
+    </section>
+    <section class="card">
+      <h2>Utilisateurs par rôle</h2>
+      <div id="a-roles"></div>
+    </section>
+  </div>
+
+  <!-- Projets à surveiller -->
   <section class="card">
-    <h2>Tâches par statut</h2>
-    <div id="d-statuts"></div>
+    <h2>Projets à surveiller</h2>
+    <p class="muted small">Les projets en retard et à risque apparaissent en premier.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Projet</th><th>Échéance</th><th>Avancement</th><th>Tâches en retard</th><th>État</th><th></th></tr>
+        </thead>
+        <tbody id="a-projets"></tbody>
+      </table>
+    </div>
   </section>
 
-  <!-- Progression des projets -->
-  <section class="card">
-    <h2>Progression des projets</h2>
-    <div id="d-progression"></div>
-  </section>
+ 
 
 </template>
+
+</body></html>

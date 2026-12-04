@@ -5,7 +5,7 @@ export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char 
 }[char]));
 // Qui a le droit d'ouvrir quelle page (d'après interfaces.docx)
 export const ACCES = {
-  'index.html':    ['ADMINISTRATEUR'], 
+  'index.html':    ['ADMINISTRATEUR'],
   'projects.html': ['ADMINISTRATEUR', 'CHEF_PROJET', 'MEMBRE'],
   'teams.html':    ['ADMINISTRATEUR', 'CHEF_PROJET'],
   'tasks.html':    ['CHEF_PROJET', 'MEMBRE'],
@@ -20,11 +20,6 @@ const links = [
   ['users.html', '🛡️', 'Utilisateurs'],
   ['profil.html', '👤', 'Mon profil']
 ];
-/*export function shell(user, page) {
-  const navigation = links.filter(([file]) => file !== 'users.html' || user.role === 'ADMINISTRATEUR')
-    .map(([file, icon, title]) => `<a class="nav-link ${file === page ? 'active' : ''}" href="${file}"><span>${icon}</span> ${title}</a>`).join('');
-  $('#app').innerHTML = `<div class="layout"><aside class="sidebar"><a class="brand" href="index.html">✓ FiniTask</a><nav>${navigation}</nav><div class="sidebar-footer">${escapeHtml(user.prenom)}<br><small>${escapeHtml(user.role)}</small></div></aside><div class="workspace"><header class="topbar"><strong>FiniTask</strong><span>Bonjour, ${escapeHtml(user.prenom)} 👋 <button id="logout" class="btn btn-light">Déconnexion</button></span></header><main id="content" class="content"></main></div></div>`;
-}*/
 export function shell(user, page) {
   const navigation = links.filter(([file]) => ACCES[file].includes(user.role))
     .map(([file, icon, title]) => `<a class="nav-link ${file === page ? 'active' : ''}" href="${file}"><span>${icon}</span> ${title}</a>`).join('');
@@ -66,14 +61,3 @@ export function showDialog(label, fields, onSave) {
 export function input(name, label, type = 'text', value = '', extra = '') {
   return `<label class="field-label">${escapeHtml(label)}<input name="${name}" type="${type}" value="${escapeHtml(value)}" ${extra} required></label>`;
 }
-
-
-
-
-
-
-
-
-
-
-

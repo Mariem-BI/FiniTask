@@ -20,6 +20,7 @@ function options(obj, selected) {
     .join('');
 }
 
+
 export async function tasksPage(user) {
   // CORRIGÉ 1 : seul le chef de projet gère les tâches (créer, modifier, supprimer)
   const gestionnaire = user.role === 'CHEF_PROJET';
@@ -48,6 +49,7 @@ export async function tasksPage(user) {
     // (avec les projets des tâches de l'utilisateur)
     const projets = new Map();
     const toutes = await getTasks({});
+    console.log(taches[0]);
     toutes.forEach(t => projets.set(t.projetId, t.projetNom));
     projets.forEach((nom, id) => {
       $('#f-projet').innerHTML += `<option value="${id}">${esc(nom)}</option>`;

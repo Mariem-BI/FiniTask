@@ -22,7 +22,7 @@ public class DashboardController {
     // Retourne les statistiques du tableau de bord (administrateur seulement)
     @PreAuthorize("hasRole('ADMINISTRATEUR')")
     @GetMapping("/dashboard")
-    public DashboardResponse dashboard(Authentication auth) {
-        return service.dashboard(auth.getName());
+    public DashboardResponse dashboard() {
+        return service.dashboard();
     }
 }

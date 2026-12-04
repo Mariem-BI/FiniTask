@@ -36,6 +36,7 @@ public class Projet {
     @JoinColumn(name = "equipe_id")
     private Equipe equipe;
 
+    // Les tâches sont supprimées avec leur projet
     @OneToMany(mappedBy = "projet", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Tache> taches = new ArrayList<>();
 

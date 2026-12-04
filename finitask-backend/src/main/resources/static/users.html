@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utilisateurs — FiniTask</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/main.js"></script>
+</head><body data-page="users">
+<div id="app"><p class="loading">Chargement de FiniTask…</p></div>
+</body></html>
+<!-- ========== HTML DE LA GESTION DES UTILISATEURS ========== -->
+<template id="page-users">
+
+  <div class="page-heading">
+    <div>
+      <h1>Gestion des utilisateurs</h1>
+      <p>Réservé aux administrateurs</p>
+    </div>
+    <button id="add-user" class="btn btn-primary">+ Ajouter</button>
+  </div>
+
+  <div id="notice" class="notice" hidden></div>
+
+    <section class="card">
+    <h2>Liste des utilisateurs</h2>
+
+    <!-- Recherche + filtre par rôle -->
+    <div class="filters">
+      <input id="search-user" type="search" placeholder="Rechercher par nom ou e-mail">
+      <select id="filter-role">
+        <option value="">Tous les rôles</option>
+        <option value="ADMINISTRATEUR">Administrateur</option>
+        <option value="CHEF_PROJET">Chef de projet</option>
+        <option value="MEMBRE">Membre</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Nom</th><th>E-mail</th><th>Rôle</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="users-list"></tbody>
+      </table>
+    </div>
+
+    <p id="no-users" class="muted" hidden>Aucun utilisateur trouvé.</p>
+  </section>
+</template>
+
+</body></html>

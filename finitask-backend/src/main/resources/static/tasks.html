@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tâches — FiniTask</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/main.js"></script>
+</head><body data-page="tasks">
+
+<div id="app"><p class="loading">Chargement de FiniTask…</p></div>
+
+<!-- ========== HTML DE LA PAGE ========== -->
+<template id="page-tasks">
+
+  <div class="page-heading">
+    <div>
+      <h1>Mes tâches</h1>
+      <p id="sous-titre"></p>
+    </div>
+  </div>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- Filtres -->
+  <section class="card">
+    <div class="form-grid">
+      <label>Recherche
+        <input id="f-q" placeholder="Titre de la tâche">
+      </label>
+      <label>Projet
+        <select id="f-projet">
+          <option value="">Tous</option>
+        </select>
+      </label>
+      <label>Statut
+        <select id="f-statut">
+          <option value="">Tous</option>
+          <option value="A_FAIRE">À faire</option>
+          <option value="EN_COURS">En cours</option>
+          <option value="EN_REVISION">En révision</option>
+          <option value="TERMINEE">Terminée</option>
+        </select>
+      </label>
+      <label>Priorité
+        <select id="f-priorite">
+          <option value="">Toutes</option>
+          <option value="FAIBLE">Faible</option>
+          <option value="MOYENNE">Moyenne</option>
+          <option value="ELEVEE">Élevée</option>
+        </select>
+      </label>
+      <label>Date limite
+        <input id="f-date" type="date">
+      </label>
+    </div>
+    <button id="f-apply" class="btn btn-light">Filtrer</button>
+    <button id="add-task" class="btn btn-primary">+ Ajouter</button>
+  </section>
+
+  <!-- Tableau -->
+  <section class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Projet</th>
+            <th>Responsable</th>
+            <th>Priorité</th>
+            <th>Statut</th>
+            <th>Échéance</th>
+            <th id="th-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+</template>
+
+<!-- ========== HTML DU FORMULAIRE ========== -->
+<template id="form-task">
+  <label class="field-label">Titre
+    <input name="titre" type="text" required>
+  </label>
+  <label>Description
+    <textarea name="description"></textarea>
+  </label>
+  <label>Projet
+    <select name="projetId" required></select>
+  </label>
+  <label>Responsable
+    <select name="responsableId">
+      <option value="">Non attribuée</option>
+    </select>
+  </label>
+  <label>Priorité
+    <select name="priorite">
+      <option value="FAIBLE">Faible</option>
+      <option value="MOYENNE" selected>Moyenne</option>
+      <option value="ELEVEE">Élevée</option>
+    </select>
+  </label>
+  <label>Statut
+    <select name="statut">
+      <option value="A_FAIRE">À faire</option>
+      <option value="EN_COURS">En cours</option>
+      <option value="EN_REVISION">En révision</option>
+      <option value="TERMINEE">Terminée</option>
+    </select>
+  </label>
+  <label>Date limite
+    <input type="date" name="dateLimite">
+  </label>
+</template>
+
+</body></html>

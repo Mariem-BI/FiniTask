@@ -1,0 +1,36 @@
+
+services:
+
+  mysql:
+    image: mysql:8.4
+    container_name: finitask-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: finitask_db
+      MYSQL_USER: finitask
+      MYSQL_PASSWORD: finitask123
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    container_name: finitask-backend
+    ports:
+      - "8089:8089"
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/finitask_db
+      DB_USERNAME: finitask
+      DB_PASSWORD: finitask123
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

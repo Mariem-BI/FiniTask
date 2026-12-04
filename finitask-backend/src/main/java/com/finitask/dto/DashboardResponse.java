@@ -1,19 +1,24 @@
 package com.finitask.dto;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-import com.finitask.enums.PrioriteTache;
-import com.finitask.enums.StatutTache;
+import com.finitask.enums.Role;
+import com.finitask.enums.StatutProjet;
 
 public record DashboardResponse(
+        long totalUtilisateurs,
+        Map<Role, Long> utilisateursParRole,
+        long totalEquipes,
         long totalProjets,
-        long totalTaches,
-        long tachesEnRetard,
-        int tauxAvancement,
-        Map<StatutTache, Long> parStatut,
-        Map<PrioriteTache, Long> parPriorite,
-        List<ProjetProgression> projets) {
-    public record ProjetProgression(Long id, String nom, long total, long terminees, int taux) {
+        Map<StatutProjet, Long> projetsParStatut,
+        List<ProjetSuivi> projets) {
+
+    public record ProjetSuivi(
+            Long id, String nom, String equipe, StatutProjet statut,
+            LocalDate dateLimite, Long joursRestants,
+            long totalTaches, long tachesTerminees, int taux,
+            long tachesEnRetard, boolean enRetard) {
     }
 }
