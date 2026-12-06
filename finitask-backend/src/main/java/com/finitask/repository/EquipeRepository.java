@@ -12,4 +12,7 @@ public interface EquipeRepository extends JpaRepository<Equipe, Long> {
 
     // Équipes dont un utilisateur est le responsable
     List<Equipe> findByResponsableId(Long responsableId, Sort sort);
+
+    long countByResponsableId(Long responsableId);
+
 }

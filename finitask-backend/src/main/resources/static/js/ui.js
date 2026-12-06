@@ -5,7 +5,7 @@ export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char 
 }[char]));
 // Qui a le droit d'ouvrir quelle page (d'après interfaces.docx)
 export const ACCES = {
-  'index.html':    ['ADMINISTRATEUR'],
+  'index.html':    ['ADMINISTRATEUR', 'CHEF_PROJET', 'MEMBRE'],
   'projects.html': ['ADMINISTRATEUR', 'CHEF_PROJET', 'MEMBRE'],
   'teams.html':    ['ADMINISTRATEUR', 'CHEF_PROJET'],
   'tasks.html':    ['CHEF_PROJET', 'MEMBRE'],

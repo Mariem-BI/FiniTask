@@ -7,7 +7,7 @@
 </head><body data-page="dashboard">
 <div id="app"><p class="loading">Chargement de FiniTask…</p></div>
 
-<!-- ========== HTML DU TABLEAU DE BORD ADMINISTRATEUR ========== -->
+<!-- ========== ADMINISTRATEUR ========== -->
 <template id="page-dashboard">
 
   <div class="page-heading">
@@ -21,7 +21,6 @@
     </div>
   </div>
 
-  <!-- Chiffres clés -->
   <div class="stats">
     <div class="card stat">
       <span>Utilisateurs</span>
@@ -39,14 +38,13 @@
       <small class="muted" id="a-actifs-sub"></small>
     </div>
     <div class="card stat">
-      <span>Projets en retard</span>
-      <strong id="a-retard"></strong>
-      <small class="muted" id="a-retard-sub"></small>
+      <span>Tâches</span>
+      <strong id="a-taches"></strong>
+      <small class="muted" id="a-taches-sub"></small>
     </div>
   </div>
 
-  <!-- Répartitions -->
-  <div class="detail-grid">
+  <div class="dash-grid">
     <section class="card">
       <h2>Projets par statut</h2>
       <div id="a-statuts"></div>
@@ -55,23 +53,116 @@
       <h2>Utilisateurs par rôle</h2>
       <div id="a-roles"></div>
     </section>
+    <section class="card">
+      <h2>Tâches par statut</h2>
+      <div id="a-taches-statuts"></div>
+    </section>
+    <section class="card">
+      <h2>Tâches par priorité</h2>
+      <div id="a-priorites"></div>
+    </section>
   </div>
 
-  <!-- Projets à surveiller -->
+</template>
+
+<!-- ========== CHEF DE PROJET ========== -->
+<template id="page-dashboard-chef">
+
+  <div class="page-heading">
+    <div>
+      <h1 id="titre"></h1>
+      <p>Suivi de vos équipes et de vos projets</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat">
+      <span>Équipes</span>
+      <strong id="c-equipes"></strong>
+      <small class="muted">dont vous êtes le responsable</small>
+    </div>
+    <div class="card stat">
+      <span>Projets</span>
+      <strong id="c-projets"></strong>
+      <small class="muted">dont vous êtes le responsable</small>
+    </div>
+    <div class="card stat">
+      <span>Tâches</span>
+      <strong id="c-taches"></strong>
+      <small class="muted" id="c-taches-sub"></small>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <section class="card">
+      <h2>Projets par statut</h2>
+      <div id="c-statuts"></div>
+    </section>
+    <section class="card">
+      <h2>Tâches par statut</h2>
+      <div id="c-taches-statuts"></div>
+    </section>
+    <section class="card">
+      <h2>Tâches par priorité</h2>
+      <div id="c-priorites"></div>
+    </section>
+  </div>
+
   <section class="card">
-    <h2>Projets à surveiller</h2>
-    <p class="muted small">Les projets en retard et à risque apparaissent en premier.</p>
+    <h2>Mes projets</h2>
     <div class="table-scroll">
       <table>
         <thead>
-          <tr><th>Projet</th><th>Échéance</th><th>Avancement</th><th>Tâches en retard</th><th>État</th><th></th></tr>
+          <tr><th>Projet</th><th>État</th><th>Tâches</th><th>Terminées</th><th>En retard</th><th></th></tr>
         </thead>
-        <tbody id="a-projets"></tbody>
+        <tbody id="c-liste-projets"></tbody>
       </table>
     </div>
   </section>
 
- 
+</template>
+
+<!-- ========== MEMBRE ========== -->
+<template id="page-dashboard-membre">
+
+  <div class="page-heading">
+    <div>
+      <h1 id="titre"></h1>
+      <p>Vos tâches en un coup d’œil</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat">
+      <span>Mes tâches</span>
+      <strong id="m-taches"></strong>
+      <small class="muted" id="m-taches-sub"></small>
+    </div>
+    <div class="card stat">
+      <span>Projets</span>
+      <strong id="m-projets"></strong>
+      <small class="muted">où vous êtes inscrit</small>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <section class="card">
+      <h2>Mes tâches par statut</h2>
+      <div id="m-taches-statuts"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Mes tâches par projet</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Projet</th><th>À faire</th><th>En cours</th><th>En révision</th><th>Terminée</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody id="m-liste-projets"></tbody>
+      </table>
+    </div>
+  </section>
 
 </template>
 

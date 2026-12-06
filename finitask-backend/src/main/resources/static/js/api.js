@@ -102,6 +102,52 @@ export async function logout() {
 }
 
 
+// ===============================
+// PROFIL
+// ===============================
+
+// Consulter le profil
+export function getMe() {
+  return request('/api/auth/me');
+}
+
+// Modifier le profil
+export function updateProfile(data) {
+  return request('/api/auth/me', 'PUT', data);
+}
+
+// Changer le mot de passe
+export function changePassword(data) {
+  return request('/api/auth/change-password', 'PUT', data);
+}
+
+// ===============================
+// UTILISATEURS (ADMIN)
+// ===============================
+
+// Liste des utilisateurs
+export function getUsers() {
+  return request('/api/users');
+}
+
+// Ajouter un utilisateur
+export function createUser(data) {
+  return request('/api/users', 'POST', data);
+}
+
+// Modifier un utilisateur
+export function updateUser(id, data) {
+  return request(`/api/users/${id}`, 'PUT', data);
+}
+
+// Supprimer un utilisateur
+export function deleteUser(id) {
+  return request(`/api/users/${id}`, 'DELETE');
+}
+
+
+
+
 //
 export const getEquipes = () => request('/api/equipes');
 export const getEquipe = id => request(`/api/equipes/${id}`);
@@ -115,9 +161,7 @@ export const ajouterMembre = (id, utilisateurId) =>
 export const retirerMembre = (id, utilisateurId) =>
   request(`/api/equipes/${id}/membres/${utilisateurId}`, 'DELETE');
 
-// ===============================
-// PROJETS
-// ===============================
+
 
 export const getProjets = () => request('/api/projets');
 export const getProjet = id => request(`/api/projets/${id}`);
@@ -128,9 +172,7 @@ export const deleteProjet = id => request(`/api/projets/${id}`, 'DELETE');
 export const ajouterTache = (projetId, tache) =>
   request(`/api/projets/${projetId}/taches`, 'POST', tache);
 
-// ===============================
-// TÂCHES
-// ===============================
+
 
 export function getTasks(filters = {}) {
   const params = new URLSearchParams();
@@ -145,8 +187,7 @@ export const updateTaskStatus = (id, statut) =>
   request(`/api/tasks/${id}/status`, 'PATCH', { statut });
 export const deleteTask = id => request(`/api/tasks/${id}`, 'DELETE');
 
-// ===============================
-// TABLEAU DE BORD
-// ===============================
 
 export const getDashboard = () => request('/api/dashboard');
+export const getDashboardChef   = () => request('/api/dashboard/chef');
+export const getDashboardMembre = () => request('/api/dashboard/membre');

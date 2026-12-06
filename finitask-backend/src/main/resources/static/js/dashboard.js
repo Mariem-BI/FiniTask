@@ -1,166 +1,112 @@
-// Page Tableau de bord (administrateur) : la logique (le HTML est dans index.html)
 import { $ } from './ui.js';
-import { getDashboard } from './api.js';
-
-const LIEN_PROJET = (id) => `projet.html?id=${id}`;
+import { getDashboard, getDashboardChef, getDashboardMembre } from './api.js';
 
 const ROLES = { ADMINISTRATEUR: 'Administrateurs', CHEF_PROJET: 'Chefs de projet', MEMBRE: 'Membres' };
 const STATUTS_PROJET = { EN_ATTENTE: 'En attente', EN_COURS: 'En cours', TERMINE: 'Terminé' };
+const STATUTS_TACHE = { A_FAIRE: 'À faire', EN_COURS: 'En cours', EN_REVISION: 'En révision', TERMINEE: 'Terminée' };
+const PRIORITES = { FAIBLE: 'Faible', MOYENNE: 'Moyenne', ELEVEE: 'Élevée' };
 
-// Crée un élément : el('span', 'badge', 'Texte')
-function el(tag, classe, texte) {
-  const e = document.createElement(tag);
-  if (classe) e.className = classe;
-  if (texte !== undefined) e.textContent = texte;
-  return e;
-}
-
-// Crée une cellule <td> contenant les éléments ou textes donnés
-function cellule(...contenu) {
-  const td = el('td');
-  td.append(...contenu);
-  return td;
-}
+const BADGE_STATUT_PROJET = { EN_ATTENTE: 'badge-neutral', EN_COURS: 'badge-progress', TERMINE: 'badge-done' };
 
 export async function dashboardPage(user) {
-  // Le tableau de bord est réservé à l'administrateur
-  if (user.role !== 'ADMINISTRATEUR') {
-    location.replace('profil.html');
-    return;
-  }
-
   try {
-    const d = await getDashboard();
-    $('#content').innerHTML = $('#page-dashboard').innerHTML;
-
-    $('#titre').textContent = 'Bonjour, ' + user.prenom;
-
-    // Compteurs calculés à partir de la liste des projets
-    let projetsEnRetard = 0;
-    let projetsARisque = 0;
-    let tachesEnRetard = 0;
-    for (const p of d.projets) {
-      if (p.enRetard) projetsEnRetard++;
-      else if (p.statut !== 'TERMINE' && p.tachesEnRetard > 0) projetsARisque++;
-      tachesEnRetard += p.tachesEnRetard;
-    }
-
-    // 1. Chiffres clés
-    $('#a-users').textContent = d.totalUtilisateurs;
-    $('#a-users-sub').textContent =
-      d.utilisateursParRole.CHEF_PROJET + ' chefs · ' + d.utilisateursParRole.MEMBRE + ' membres';
-    $('#a-equipes').textContent = d.totalEquipes;
-    $('#a-actifs').textContent = d.projetsParStatut.EN_ATTENTE + d.projetsParStatut.EN_COURS;
-    $('#a-actifs-sub').textContent = 'sur ' + d.totalProjets + ' projet(s)';
-    $('#a-retard').textContent = projetsEnRetard;
-    $('#a-retard-sub').textContent =
-      projetsARisque + ' à risque · ' + tachesEnRetard + ' tâche(s) en retard';
-    if (projetsEnRetard > 0) $('#a-retard').closest('.stat').classList.add('stat-alert');
-
-    // 2. Répartitions
-    afficherRepartition($('#a-statuts'), d.projetsParStatut, STATUTS_PROJET,
-      ['seg-wait', 'seg-progress', 'seg-done']);
-    afficherRepartition($('#a-roles'), d.utilisateursParRole, ROLES,
-      ['seg-admin', 'seg-chef', 'seg-membre']);
-
-    // 3. Projets à surveiller
-    const tbody = $('#a-projets');
-    if (d.projets.length === 0) {
-      const td = el('td', 'muted', 'Aucun projet pour le moment.');
-      td.colSpan = 6;
-      const tr = el('tr');
-      tr.append(td);
-      tbody.append(tr);
-    }
-    for (const p of d.projets) tbody.append(ligneProjet(p));
-
+    if (user.role === 'ADMINISTRATEUR') await pageAdmin(user);
+    else if (user.role === 'CHEF_PROJET') await pageChef(user);
+    else await pageMembre(user);
   } catch (e) {
     $('#content').textContent = 'Erreur : ' + e.message;
   }
 }
 
-// Badge affiché selon le statut du projet et ses retards
-function etat(p) {
-  if (p.statut === 'TERMINE') return { label: 'Terminé', cls: 'badge-done' };
-  if (p.enRetard) return { label: 'En retard', cls: 'badge-danger' };
-  if (p.tachesEnRetard > 0) return { label: 'À risque', cls: 'badge-warning' };
-  return { label: STATUTS_PROJET[p.statut], cls: 'badge-neutral' };
+
+async function pageAdmin(user) {
+  const d = await getDashboard();
+  afficherTemplate('#page-dashboard', user);
+
+  $('#a-users').textContent = d.totalUtilisateurs;
+  $('#a-users-sub').textContent =
+    d.utilisateursParRole.CHEF_PROJET + ' chefs · ' + d.utilisateursParRole.MEMBRE + ' membres';
+  $('#a-equipes').textContent = d.totalEquipes;
+  $('#a-actifs').textContent = d.projetsParStatut.EN_ATTENTE + d.projetsParStatut.EN_COURS;
+  $('#a-actifs-sub').textContent = 'sur ' + d.totalProjets + ' projet(s)';
+  $('#a-taches').textContent = d.totalTaches;
+  $('#a-taches-sub').textContent = d.tachesParStatut.TERMINEE + ' terminée(s) · ' + d.tachesEnRetard + ' en retard';
+
+  afficherRepartition($('#a-statuts'), d.projetsParStatut, STATUTS_PROJET);
+  afficherRepartition($('#a-roles'), d.utilisateursParRole, ROLES);
+  afficherRepartition($('#a-taches-statuts'), d.tachesParStatut, STATUTS_TACHE);
+  afficherRepartition($('#a-priorites'), d.tachesParPriorite, PRIORITES);
 }
 
-// Une ligne du tableau "Projets à surveiller"
-function ligneProjet(p) {
-  const tr = el('tr');
 
-  // Nom + équipe
-  tr.append(cellule(el('strong', null, p.nom), el('br'),
-    el('small', 'muted', p.equipe || 'Aucune équipe')));
+async function pageChef(user) {
+  const d = await getDashboardChef();
+  afficherTemplate('#page-dashboard-chef', user);
 
-  // Échéance
-  tr.append(cellule(...echeance(p)));
+  $('#c-equipes').textContent = d.totalEquipes;
+  $('#c-projets').textContent = d.totalProjets;
+  $('#c-taches').textContent = d.totalTaches;
+  $('#c-taches-sub').textContent = d.tachesParStatut.TERMINEE + ' terminée(s) · ' + d.tachesEnRetard + ' en retard';
 
-  // Avancement
-  const barre = el('progress');
-  barre.max = 100;
-  barre.value = p.taux;
-  const td = cellule(barre, el('small', null, ' ' + p.taux + '% (' + p.tachesTerminees + '/' + p.totalTaches + ')'));
-  td.className = 'progress-cell';
-  tr.append(td);
+  afficherRepartition($('#c-statuts'), d.projetsParStatut, STATUTS_PROJET);
+  afficherRepartition($('#c-taches-statuts'), d.tachesParStatut, STATUTS_TACHE);
+  afficherRepartition($('#c-priorites'), d.tachesParPriorite, PRIORITES);
 
-  // Tâches en retard
-  tr.append(cellule(el('span', p.tachesEnRetard > 0 ? 'text-danger' : '', p.tachesEnRetard)));
-
-  // État
-  const s = etat(p);
-  tr.append(cellule(el('span', 'badge ' + s.cls, s.label)));
-
-  // Bouton Consulter
-  const lien = el('a', 'btn btn-light btn-small', 'Consulter');
-  lien.href = LIEN_PROJET(p.id);
-  tr.append(cellule(lien));
-
-  return tr;
-}
-
-// Contenu de la cellule "Échéance" : la date + "dans X j" / "X j de retard"
-function echeance(p) {
-  if (!p.dateLimite) return [el('span', 'muted', '—')];
-
-  const date = new Date(p.dateLimite + 'T00:00').toLocaleDateString('fr-FR');
-  if (p.statut === 'TERMINE') return [date];
-
-  const j = p.joursRestants;
-  let detail;
-  if (j < 0) detail = el('small', 'text-danger', -j + ' j de retard');
-  else if (j === 0) detail = el('small', 'text-warning', "aujourd'hui");
-  else if (j <= 7) detail = el('small', 'text-warning', 'dans ' + j + ' j');
-  else detail = el('small', 'muted', 'dans ' + j + ' j');
-
-  return [date, el('br'), detail];
-}
-
-// Barre colorée + légende, ex. { EN_ATTENTE: 1, EN_COURS: 2, TERMINE: 0 }
-function afficherRepartition(conteneur, valeurs, libelles, classes) {
-  const cles = Object.keys(libelles);
-  const total = cles.reduce((somme, k) => somme + valeurs[k], 0);
-  if (total === 0) {
-    conteneur.append(el('p', 'muted', 'Aucune donnée.'));
-    return;
+  let lignes = '';
+  for (const p of d.projets) {
+    lignes += `<tr>
+      <td><strong>${p.nom}</strong><br><small class="muted">${p.equipe || 'Aucune équipe'}</small></td>
+      <td><span class="badge ${BADGE_STATUT_PROJET[p.statut]}">${STATUTS_PROJET[p.statut]}</span></td>
+      <td>${p.totalTaches}</td>
+      <td>${p.tachesTerminees}</td>
+      <td>${p.tachesEnRetard}</td>
+      <td><a class="btn btn-light btn-small" href="projects.html?id=${p.id}">Consulter</a></td>
+    </tr>`;
   }
+  $('#c-liste-projets').innerHTML = lignes || '<tr><td colspan="6" class="muted">Aucun projet.</td></tr>';
+}
 
-  const barre = el('div', 'split-bar');
-  const legende = el('ul', 'legend');
 
-  cles.forEach((k, i) => {
-    if (valeurs[k] > 0) {
-      const segment = el('span', classes[i]);
-      segment.style.flex = valeurs[k];
-      segment.title = libelles[k] + ' : ' + valeurs[k];
-      barre.append(segment);
-    }
-    const li = el('li');
-    li.append(el('i', classes[i]), libelles[k] + ' ', el('strong', null, valeurs[k]));
-    legende.append(li);
-  });
+async function pageMembre(user) {
+  const d = await getDashboardMembre();
+  afficherTemplate('#page-dashboard-membre', user);
 
-  conteneur.append(barre, legende);
+  $('#m-taches').textContent = d.totalTaches;
+  $('#m-taches-sub').textContent = d.tachesParStatut.TERMINEE + ' terminée(s) · ' + d.tachesEnRetard + ' en retard';
+  $('#m-projets').textContent = d.projets.length;
+
+  afficherRepartition($('#m-taches-statuts'), d.tachesParStatut, STATUTS_TACHE);
+
+  let lignes = '';
+  for (const p of d.projets) {
+    const s = p.tachesParStatut;
+    lignes += `<tr>
+      <td><strong>${p.nom}</strong></td>
+      <td>${s.A_FAIRE}</td>
+      <td>${s.EN_COURS}</td>
+      <td>${s.EN_REVISION}</td>
+      <td>${s.TERMINEE}</td>
+      <td><strong>${p.totalTaches}</strong></td>
+      <td><a class="btn btn-light btn-small" href="projects.html?id=${p.id}">Consulter</a></td>
+    </tr>`;
+  }
+  $('#m-liste-projets').innerHTML = lignes || '<tr><td colspan="7" class="muted">Aucun projet.</td></tr>';
+}
+
+
+// Copie le <template> dans la page et affiche le titre
+function afficherTemplate(id, user) {
+  $('#content').innerHTML = $(id).innerHTML;
+  $('#titre').textContent = 'Bonjour, ' + user.prenom;
+}
+
+// Barre colorée + légende. Les couleurs viennent du CSS (classe = nom de l'enum, ex. "seg-EN_COURS")
+function afficherRepartition(conteneur, valeurs, libelles) {
+  let barre = '';
+  let legende = '';
+  for (const k in libelles) {
+    if (valeurs[k] > 0) barre += `<span class="seg-${k}" style="flex:${valeurs[k]}"></span>`;
+    legende += `<li><i class="seg-${k}"></i>${libelles[k]} <strong>${valeurs[k]}</strong></li>`;
+  }
+  conteneur.innerHTML = `<div class="split-bar">${barre}</div><ul class="legend">${legende}</ul>`;
 }

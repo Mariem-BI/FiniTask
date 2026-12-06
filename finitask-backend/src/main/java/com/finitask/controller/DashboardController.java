@@ -10,7 +10,7 @@ import com.finitask.dto.DashboardResponse;
 import com.finitask.service.DashboardService;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/dashboard")
 public class DashboardController {
 
     private final DashboardService service;
@@ -19,10 +19,21 @@ public class DashboardController {
         this.service = service;
     }
 
-    // Retourne les statistiques du tableau de bord (administrateur seulement)
     @PreAuthorize("hasRole('ADMINISTRATEUR')")
-    @GetMapping("/dashboard")
+    @GetMapping
     public DashboardResponse dashboard() {
         return service.dashboard();
+    }
+
+    @PreAuthorize("hasRole('CHEF_PROJET')")
+    @GetMapping("/chef")
+    public DashboardResponse.Chef dashboardChef(Authentication auth) {
+        return service.dashboardChef(auth.getName());
+    }
+
+    @PreAuthorize("hasRole('MEMBRE')")
+    @GetMapping("/membre")
+    public DashboardResponse.Membre dashboardMembre(Authentication auth) {
+        return service.dashboardMembre(auth.getName());
     }
 }
