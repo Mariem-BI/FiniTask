@@ -144,9 +144,7 @@ export function deleteUser(id) {
   return request(`/api/users/${id}`, 'DELETE');
 }
 
-// ===============================
-// ÉQUIPES
-// ===============================
+
 
 export const getEquipes = () => request('/api/equipes');
 export const getEquipe = id => request(`/api/equipes/${id}`);
@@ -160,9 +158,7 @@ export const ajouterMembre = (id, utilisateurId) =>
 export const retirerMembre = (id, utilisateurId) =>
   request(`/api/equipes/${id}/membres/${utilisateurId}`, 'DELETE');
 
-// ===============================
-// PROJETS
-// ===============================
+
 
 export const getProjets = () => request('/api/projets');
 export const getProjet = id => request(`/api/projets/${id}`);
@@ -173,9 +169,7 @@ export const deleteProjet = id => request(`/api/projets/${id}`, 'DELETE');
 export const ajouterTache = (projetId, tache) =>
   request(`/api/projets/${projetId}/taches`, 'POST', tache);
 
-// ===============================
-// TÂCHES
-// ===============================
+
 
 export function getTasks(filters = {}) {
   const params = new URLSearchParams();
@@ -190,8 +184,7 @@ export const updateTaskStatus = (id, statut) =>
   request(`/api/tasks/${id}/status`, 'PATCH', { statut });
 export const deleteTask = id => request(`/api/tasks/${id}`, 'DELETE');
 
-// ===============================
-// TABLEAU DE BORD
-// ===============================
 
 export const getDashboard = () => request('/api/dashboard');
+export const getDashboardChef   = () => request('/api/dashboard/chef');
+export const getDashboardMembre = () => request('/api/dashboard/membre');
